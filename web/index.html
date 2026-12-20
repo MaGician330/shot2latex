@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shot2latex · 公式识别</title>
+  <link rel="stylesheet" href="/static/style.css?v=0.0.1" />
+  <link rel="stylesheet" href="/static/vendor/katex/katex.min.css?v=0.0.1" />
+  <script defer src="/static/vendor/katex/katex.min.js?v=0.0.1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-title">公式 / 识别</span>
+      <span class="brand-version">v0.0.1</span>
+    </div>
+    <label class="engine-picker">
+      <span>识别引擎</span>
+      <select id="engineSelect" aria-label="识别引擎"></select>
+    </label>
+  </header>
+
+  <main class="layout" id="layout">
+    <section class="panel panel-input">
+      <p class="hint" id="engineHint">本地开源模型识别，图片不会上传到任何服务器。</p>
+
+      <button class="tab-row" type="button" aria-hidden="true">
+        <span class="tab tab-active">上传图片</span>
+      </button>
+
+      <div class="dropzone" id="dropzone" tabindex="0" role="button"
+           aria-label="点击上传或粘贴公式截图">
+        <svg class="cloud" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M46 44H20a10 10 0 0 1-1.6-19.9A14 14 0 0 1 45 26.2A9 9 0 0 1 46 44z"
+                fill="#c9ccd1"/>
+          <path d="M32 30v12M32 42l-5-5M32 42l5-5" stroke="#fff" stroke-width="3"
+                stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        <p class="drop-main">将公式截图拖到此 或 直接 <kbd>Ctrl</kbd>+<kbd>V</kbd> 粘贴，或
+          <span class="link" id="pickLink">点击上传</span>
+        </p>
+        <p class="drop-sub">支持最大 10MB 的 jpg / png / bmp 图片</p>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,image/bmp" hidden />
+      </div>
+
+      <div class="image-card" id="imageCard" hidden>
+        <img id="previewImage" alt="公式截图预览" />
+        <div class="image-actions">
+          <button type="button" class="btn btn-ghost" id="changeBtn">更换图片</button>
+          <span class="image-meta" id="imageMeta"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel panel-result" id="resultPanel">
+      <div class="result-head">
+        <span class="result-title">
+          <svg viewBox="0 0 16 16" class="check" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M4.8 8.4l2.1 2.1 4.3-4.6" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          识别结果
+        </span>
+        <span class="result-tag" id="resultTag">等待图片</span>
+      </div>
+
+      <div class="status-line" id="statusLine">请上传或粘贴公式截图</div>
+
+      <div class="preview-box" id="previewBox">
+        <span class="placeholder">公式预览会显示在这里</span>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="copyBtn" disabled>复制 LaTeX</button>
+        <button type="button" class="btn btn-ghost" id="clearBtn" disabled>清空</button>
+        <span class="elapsed" id="elapsed"></span>
+      </div>
+
+      <textarea id="latexOutput" class="latex-output" spellcheck="false"
+                placeholder="识别出的 LaTeX 代码会显示在这里，可手工修改"></textarea>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="/static/app.js?v=0.0.1"></script>
+</body>
+</html>

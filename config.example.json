@@ -1,0 +1,21 @@
+{
+  "engine": "rapid_latex",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8000
+  },
+  "engines": {
+    "rapid_latex": {
+      "model_dir": "models/rapid_latex"
+    },
+    "pix2tex": {
+      "device": "cpu"
+    },
+    "llm_vision": {
+      "base_url": "https://api.deepseek.com/v1",
+      "api_key": "",
+      "model": "",
+      "timeout": 60
+    }
+  }
+}
